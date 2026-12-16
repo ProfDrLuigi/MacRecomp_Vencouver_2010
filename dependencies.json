@@ -1,0 +1,36 @@
+{
+  "pcrecomp": {
+    "url": "https://github.com/sp00nznet/pcrecomp.git",
+    "revision": "7f1de8658196bfbc116b426475df9c4471bb7c93"
+  },
+  "archives": {
+    "SDL3-3.4.20.tar.gz": {
+      "url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz",
+      "sha256": "f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f"
+    },
+    "sdl2-compat-2.32.74.tar.gz": {
+      "url": "https://github.com/libsdl-org/sdl2-compat/releases/download/release-2.32.74/sdl2-compat-2.32.74.tar.gz",
+      "sha256": "ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588"
+    },
+    "FAudio-26.11.tar.gz": {
+      "url": "https://github.com/FNA-XNA/FAudio/archive/refs/tags/26.11.tar.gz",
+      "sha256": "8fcd197678ad1ab5c95f0901c3770d8d76c1d8b1da819f6873db599807ad7d03"
+    },
+    "Vulkan-Headers-1.4.363.0.tar.gz": {
+      "url": "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
+      "sha256": "4a078be12bef21cfebc09d878b77a63cff9d68f899254a0b00d0e37ef73e7f7e"
+    },
+    "Vulkan-Loader-1.4.363.0.tar.gz": {
+      "url": "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz",
+      "sha256": "941eff558fc74f248745fb7df367640cf89a8457f216dae498a74ae14b6ba6f7"
+    },
+    "harfbuzz-15.2.0.tar.xz": {
+      "url": "https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz",
+      "sha256": "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb"
+    },
+    "unshield-1.6.2.tar.gz": {
+      "url": "https://github.com/twogood/unshield/archive/refs/tags/1.6.2.tar.gz",
+      "sha256": "a937ef596ad94d16e7ed2c8553ad7be305798dcdcfd65ae60210b1e54ab51a2f"
+    }
+  }
+}

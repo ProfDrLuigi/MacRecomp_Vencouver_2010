@@ -1,0 +1,32 @@
+{
+  "images": [
+    {
+      "name": "Vancouver.exe",
+      "sha256": "20429c83e0bdb3600833536aaade14ba8679577c2f571734e9884368fefb07dc",
+      "mapped_sha256": "20429c83e0bdb3600833536aaade14ba8679577c2f571734e9884368fefb07dc",
+      "load_base": "0x00400000",
+      "output": "engine"
+    },
+    {
+      "name": "PCGamePadDB.dll",
+      "load_base": "0x10000000",
+      "sha256": "19199c75ae47dbb1976395e89277409ac024f934205bf8ca8bd3b3802d5faf9e",
+      "mapped_sha256": "19199c75ae47dbb1976395e89277409ac024f934205bf8ca8bd3b3802d5faf9e",
+      "output": "pcgamepaddb"
+    },
+    {
+      "name": "PCXMLParser.dll",
+      "load_base": "0x11000000",
+      "sha256": "ed49ef225da5b1e03f620586097bb255883a64e9a88ad70079a830f9be9001b8",
+      "mapped_sha256": "8aa952bd68dccf4fe2eb3fa16ec1bb5bf790a5652cfa35efb230b423a87ba141",
+      "output": "pcxmlparser"
+    },
+    {
+      "name": "binkw32.dll",
+      "load_base": "0x18000000",
+      "sha256": "9f28ed6d34de298772e508a0c21727f98476cbe82825fe70ecb10401c2aa0eb8",
+      "mapped_sha256": "9f28ed6d34de298772e508a0c21727f98476cbe82825fe70ecb10401c2aa0eb8",
+      "output": "binkw32"
+    }
+  ]
+}
