@@ -1,8 +1,8 @@
 # Vancouver development tools
 
-The source here supports the local [development notes](../DEVELOPMENT.md). Use the Vancouver branch for the port itself. The build host is Apple silicon with Xcode command-line tools, Python 3, ImageMagick, SDL2-compatible headers, and SDL3 headers. The QA tools link against the SDL libraries from a built Vancouver app.
+The source here supports the [development notes](../DEVELOPMENT.md) and [clean build guide](../BUILD.md). The build host is Apple silicon with Xcode command-line tools, Python 3, ImageMagick, SDL2-compatible headers, and SDL3 headers. The QA tools link against the SDL libraries from a built Vancouver app.
 
-Build the probes into the external PCNative dependency tree. If the current checkout contains only the notes and tools, pass `--port-source` with the Vancouver port directory from its source checkout.
+Build the probes into the external PCNative dependency tree.
 
 ```sh
 export PCNATIVE_DEPS_ROOT=/Volumes/Swap/Recomp-Stuff/PCNative

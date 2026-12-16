@@ -54,6 +54,7 @@ class Session:
             "SDL_AUDIODRIVER": "dummy",
             "SDL_AUDIO_DRIVER": "dummy",
             "SDL_VIDEO_HIGHDPI_DISABLED": "1",
+            "MVK_CONFIG_BINARY_ARCHIVE": "0",
             "VK_DRIVER_FILES": str(contents / "Resources/MoltenVK_icd.json"),
             "SDL_VULKAN_LIBRARY": str(contents / "Frameworks/libvulkan.1.dylib"),
         }

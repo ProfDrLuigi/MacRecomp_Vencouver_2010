@@ -49,6 +49,15 @@ def pinned_source(workspace, archive_name):
     with archive.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != spec["sha256"]:
             raise ValueError(f"Archive hash mismatch: {archive}")
+    if archive.suffix == ".zst":
+        with tempfile.TemporaryDirectory(dir=downloads) as temporary:
+            decompressed = Path(temporary) / "source.tar"
+            run("zstd", "--quiet", "--decompress", archive, "-o", decompressed)
+            return unpack_source(workspace, decompressed, archive_name)
+    return unpack_source(workspace, archive, archive_name)
+
+
+def unpack_source(workspace, archive, archive_name):
     with tarfile.open(archive, "r:*") as package:
         members = package.getmembers()
         top = {Path(member.name).parts[0] for member in members if Path(member.name).parts}
@@ -153,8 +162,8 @@ def prepare_dependencies(workspace, brew, jobs, env):
     ttf_link = prefix / "lib/libSDL2_ttf.dylib"
     if not ttf_link.exists():
         ttf_link.symlink_to("libSDL2_ttf-2.0.0.dylib")
-    molten = Path(run("brew", "--prefix", "molten-vk", capture=True).strip())
-    shutil.copyfile(molten / "lib/libMoltenVK.dylib", prefix / "lib/libMoltenVK.dylib")
+    molten = pinned_source(workspace, "moltenvk-v3.1.1-macos.3-universal.tar.zst")
+    shutil.copyfile(molten / "libMoltenVK.dylib", prefix / "lib/libMoltenVK.dylib")
     for library in (prefix / "lib").glob("*.dylib"):
         if not library.is_symlink() and library.name.startswith(("libSDL", "libFAudio", "libvulkan", "libharfbuzz", "libMoltenVK")):
             check_library(library)
@@ -206,7 +215,7 @@ def main():
         parser.error("Choose an unused .app destination")
     if args.artwork is not None and not args.full:
         parser.error("--artwork applies to --full")
-    for name in ("brew", "cmake", "meson", "ninja", "pkg-config", "glslangValidator", "magick"):
+    for name in ("brew", "cmake", "meson", "ninja", "pkg-config", "glslangValidator", "magick", "zstd"):
         if not shutil.which(name):
             parser.error(f"Required command missing from PATH: {name}")
     try:
