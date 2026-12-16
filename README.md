@@ -1,19 +1,20 @@
-# Vancouver 2010
+# Vancouver 2010 for macOS
 
-Use the [build guide](BUILD.md) to compile the native wrapper or a private full app from the original multilingual DVD. See the [development notes](DEVELOPMENT.md) for regression checks, LAN ports, and wrapper import behavior.
+- Native Apple silicon app for macOS 26.6 or later.
+- Import the game files from a Vancouver 2010 DVD ISO, an extracted setup folder, or an existing Windows installation. The app keeps the imported files in the current user's Application Support folder.
+- All 14 events, with Training, Challenges, and local Olympic Games.
+- LAN hosting and joining, with voice chat and separate microphone and playback device selection.
+- Keyboard remapping and controller profiles with configurable buttons, sensitivity, dead zone, and vibration.
+- Support of common Game Controllers
+- Windowed and fullscreen play, display selection, VSync, and automatic or fixed frame-rate limits up to 120 FPS.
+- Optional startup intro skipping.
+- Improved snow lighting, downhill shadows, and bobsleigh floodlights.
+- English, German, French, Italian, and Spanish game menus
 
-This PCNative target statically translates the 32-bit Windows retail release 1.0.0.1. The input is the original multilingual DVD image. Game data and generated sources stay in the external build directory. The profile pins the SHA-256 digests of the executable and the three lifted support DLLs.
-
-The bundle targets arm64 and macOS 26.6. It shares the RTL launcher with game and input tabs. The launcher follows the macOS language preference and includes translations for all five game languages. The D3D9 renderer runs through DXVK and MoltenVK, and XAudio2 2.1 runs through FAudio. VSync is enabled by default and synchronizes presentation with the selected display. The frame rate defaults to automatic. The launcher also offers fixed targets of 25, 30, 50, 60, 75, 90 and 120 FPS. Skip Intro skips the startup movie and the timed copyright screen, then opens the title screen. All five language groups on the validated DVD contain the same voice archives.
-
-The runtime batches render calls and caches checked guest memory permissions with invalidation on remap. Frequent guest call targets use a per-thread lookup cache. Lifted SSE operations preserve the MXCSR rounding mode and skip redundant native rounding changes. DXVK shaders and MoltenVK pipelines persist in the game's private Application Support cache.
-
-When a Shader Model 3 material uses both baked lightmaps, the renderer rebinds the HDR irradiance and LDR colour/visibility textures on samplers 11 and 14. This restores the original lighting across course sections that otherwise sampled black after material changes. Shaders that sample the cascaded shadow map also rebind sampler 8. This prevents a false shadow from covering the foreground in the men’s downhill. The renderer skips the gate meshes in the shadow passes that project stretched rectangles onto the slope. The visible gates, skier shadows and baked tree shadows remain. The four nighttime projection shaders rebind their gobo texture on sampler 10 to restore the lighting on the Freestyle course and take-off ramps.
-
-The native build omits the DVD check. It starts with a local Games for Windows LIVE profile. The launcher can change the display name, which defaults to Player. The local profile ID remains stable. Vancouver stores Windows game options in the app's private Application Support directory. The guest Documents folder is redirected there for saved games.
-
-The game renders in a 16:9 canvas fitted within the launcher resolution. The radial speed effect is disabled. The game uses the supplied controller artwork when a PlayStation or Nintendo controller is selected or detected.
-
-The audio mixer uses a larger circular PCM buffer and catches up when the guest audio thread resumes after a delay. LAN voice chat uses the game's Voice-Chat setting and sends Opus over the game's LAN voice channel. Use the same PCNative build on both sides and allow microphone access to transmit. The launcher’s Voice Chat page selects the microphone and the playback device for voice independently. The game assigns a separate player ID per running app for LAN so each participant can be heard independently.
-
-The app was signed and tested on an M4 Max running macOS 27.3 with the ISO ejected. The German offline route through Olympic Games and local play reached all fourteen disciplines. The render check covered course previews and early active competition, including take-off in Freestyle. The controller test used an SDL virtual gamepad. Runtime audio tests used the silent SDL driver.
+<img width="1232" height="844" alt="image" src="https://github.com/user-attachments/assets/65c60136-e4ee-43db-8dbf-5304434b2bfd" />
+<img width="1232" height="844" alt="image" src="https://github.com/user-attachments/assets/78b6dafc-7977-4aec-98d1-aabd05e6698a" />
+<img width="1232" height="844" alt="image" src="https://github.com/user-attachments/assets/c3604451-94a7-40c5-9845-d0306b3f4dc3" />
+<img width="982" height="784" alt="image" src="https://github.com/user-attachments/assets/668823ac-cd01-41d5-9b54-b3aa92ff3e61" />
+<img width="982" height="784" alt="image" src="https://github.com/user-attachments/assets/dae42dc5-a603-4565-86f1-77d3bd5947cd" />
+<img width="982" height="784" alt="image" src="https://github.com/user-attachments/assets/f5fc55c8-6c86-4570-8e7b-66f78b972756" />
+<img width="982" height="784" alt="image" src="https://github.com/user-attachments/assets/08bb766c-646a-4a05-a7be-b8213c74effb" />
